@@ -1,4 +1,4 @@
-import{n as e}from"./index-D1sIlHnX.js";var t=`/treeman-service/assets/about-tree-SO_5KOtk.webp`,n=e();function r({data:e}){return(0,n.jsx)(`section`,{className:`bg-white py-20`,children:(0,n.jsx)(`div`,{className:`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`,children:(0,n.jsxs)(`div`,{className:`grid grid-cols-1 items-center gap-12 lg:grid-cols-2`,children:[(0,n.jsx)(`div`,{children:(0,n.jsx)(`img`,{src:t,alt:`TreeMan Service team`,loading:`lazy`,decoding:`async`,width:`800`,height:`450`,className:`\r
+import{n as e}from"./index-Bk2z13KL.js";var t=`/treeman-service/assets/about-tree-SO_5KOtk.webp`,n=e();function r({data:e}){return(0,n.jsx)(`section`,{className:`bg-white py-20`,children:(0,n.jsx)(`div`,{className:`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`,children:(0,n.jsxs)(`div`,{className:`grid grid-cols-1 items-center gap-12 lg:grid-cols-2`,children:[(0,n.jsx)(`div`,{children:(0,n.jsx)(`img`,{src:t,alt:`TreeMan Service team`,loading:`lazy`,decoding:`async`,width:`800`,height:`450`,className:`\r
               h-[450px]\r
               w-full\r
               rounded-3xl\r
