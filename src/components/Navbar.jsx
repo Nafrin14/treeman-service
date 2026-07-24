@@ -194,10 +194,11 @@ const Navbar = ({ location }) => {
 
         {/* Logo */}
 
-        <button
-          onClick={() => goToSection("home")}
-          className="flex items-center gap-3"
-        >
+       <button
+  onClick={() => goToSection("home")}
+  aria-label="Go to homepage"
+  className="flex items-center gap-3"
+>
 
           <img
             src={logo}
@@ -322,18 +323,19 @@ const Navbar = ({ location }) => {
 
         {/* Mobile */}
 
-        <button
-          onClick={() => setOpen(!open)}
-          className="lg:hidden text-green-900"
-        >
+       <button
+  onClick={() => setOpen(!open)}
+  aria-label={open ? "Close menu" : "Open menu"}
+  className="lg:hidden text-green-900"
+>
 
-          {
-            open
-              ? <FiX size={30}/>
-              : <FiMenu size={30}/>
-          }
+  {
+    open
+      ? <FiX size={30}/>
+      : <FiMenu size={30}/>
+  }
 
-        </button>
+</button>
 
 
       </div>

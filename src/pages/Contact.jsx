@@ -1,4 +1,5 @@
 import { useParams } from "react-router-dom";
+import ContactForm from "../components/ContactForm";
 import {
   FiPhone,
   FiMail,
@@ -193,17 +194,10 @@ function Contact() {
 
 
 
-              <iframe
-                src={data.contactForm}
-                title={`${data.city} Contact Form`}
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="
-                h-[900px]
-                w-full
-                border-0
-                "
-              />
+             <ContactForm
+  url={data.contactForm}
+  city={data.city}
+/>
 
 
 
