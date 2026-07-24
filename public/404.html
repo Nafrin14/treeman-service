@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting...</title>
+
+  <script>
+    sessionStorage.redirect = location.href;
+
+    const l = window.location;
+
+    l.replace(
+      l.protocol +
+      "//" +
+      l.hostname +
+      (l.port ? ":" + l.port : "") +
+      "/treeman-service/"
+    );
+  </script>
+
+</head>
+
+<body>
+</body>
+</html>
