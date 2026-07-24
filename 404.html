@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <script>
-    sessionStorage.redirect = location.pathname;
+<script>
+  var path = window.location.pathname;
 
-    location.replace(
-      "/treeman-service/"
-    );
-  </script>
+  sessionStorage.setItem(
+    "redirect",
+    path
+  );
+
+  window.location.href =
+    "/treeman-service/";
+</script>
 
 </head>
 
