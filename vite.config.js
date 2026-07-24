@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+
   plugins: [
     react(),
     tailwindcss(),
@@ -11,16 +12,11 @@ export default defineConfig({
   base: "/treeman-service/",
 
   build: {
+
     assetsInlineLimit: 4096,
 
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ["react", "react-dom", "react-router-dom"],
-        },
-      },
-    },
-
     chunkSizeWarningLimit: 1000,
+
   },
+
 });
