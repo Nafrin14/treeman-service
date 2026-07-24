@@ -1,57 +1,199 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiChevronDown, FiMapPin } from "react-icons/fi";
+import {
+  FiChevronDown,
+  FiMapPin
+} from "react-icons/fi";
+
 
 function LocationDropdown() {
-const [open, setOpen] = useState(false);
-const navigate = useNavigate();
-const changeLocation = (city) => {
 
- navigate(`/${city}`);
+  const [open, setOpen] = useState(false);
 
-window.scrollTo({ top: 0, behavior: "instant" });
-setOpen(false);
-};
+  const navigate = useNavigate();
 
- return (
+  const dropdownRef = useRef(null);
 
- <div className="relative">
- <button onClick={() => setOpen(!open)}
- className=" flex items-center gap-2 text-gray-700 font-medium hover:text-green-700 transition " >
 
- <FiMapPin size={18}
- className="text-green-700" />
- Location
+  const locations = [
+    {
+      name: "Syracuse",
+      slug: "syracuse"
+    },
+    {
+      name: "Rochester",
+      slug: "rochester"
+    }
+  ];
 
-<FiChevronDown size={18}
- className={` transition-transform duration-30 ${open ? "rotate-180" : ""} `} />
- </button>
 
- {open && (
 
- <div className=" absolute top-12 left-0 w-52 bg-white/95 backdrop-blur-lg
-  rounded-2xl shadow-2xl border border-gray-100 p-2 " >
+  const changeLocation = (city) => {
 
-<button onClick={() => changeLocation("syracuse")}
- className=" w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700
- hover:bg-green-50 hover:text-green-700 transition " >
+    navigate(`/${city}`);
 
- <FiMapPin className="text-green-600"/>
- Syracuse </button>
+    window.scrollTo({
+      top: 0,
+      behavior: "auto"
+    });
 
- <button onClick={() => changeLocation("rochester")}
- className=" w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-green-50 hover:text-green-700
- transition " >
+    setOpen(false);
 
-<FiMapPin className="text-green-600"/>
-Rochester
- </button>
-</div>
-      )}
+  };
+
+
+
+
+
+  useEffect(() => {
+
+    const handleClickOutside = (event) => {
+
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target)
+      ) {
+
+        setOpen(false);
+
+      }
+
+    };
+
+
+    document.addEventListener(
+      "mousedown",
+      handleClickOutside
+    );
+
+
+    return () => {
+
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
+
+    };
+
+
+  }, []);
+
+
+
+
+  return (
+
+    <div
+      ref={dropdownRef}
+      className="relative"
+    >
+
+
+      <button
+        onClick={() => setOpen(!open)}
+        className="
+        flex
+        items-center
+        gap-2
+        font-medium
+        text-gray-700
+        transition
+        hover:text-green-700
+        "
+      >
+
+        <FiMapPin
+          size={18}
+          className="text-green-700"
+        />
+
+
+        Location
+
+
+
+        <FiChevronDown
+          size={18}
+          className={`
+          transition-transform
+          duration-300
+          ${open ? "rotate-180" : ""}
+          `}
+        />
+
+      </button>
+
+
+
+
+
+      {
+        open && (
+
+          <div
+            className="
+            absolute
+            left-0
+            top-12
+            w-52
+            rounded-2xl
+            border
+            border-gray-100
+            bg-white/95
+            p-2
+            shadow-2xl
+            backdrop-blur-lg
+            "
+          >
+
+
+            {
+              locations.map((location) => (
+
+                <button
+                  key={location.slug}
+                  onClick={() =>
+                    changeLocation(location.slug)
+                  }
+                  className="
+                  flex
+                  w-full
+                  items-center
+                  gap-3
+                  rounded-xl
+                  px-4
+                  py-3
+                  text-gray-700
+                  transition
+                  hover:bg-green-50
+                  hover:text-green-700
+                  "
+                >
+
+                  <FiMapPin
+                    className="text-green-600"
+                  />
+
+                  {location.name}
+
+                </button>
+
+              ))
+            }
+
+
+          </div>
+
+        )
+      }
+
+
     </div>
 
   );
 
 }
+
 
 export default LocationDropdown;

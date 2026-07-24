@@ -9,4 +9,18 @@ export default defineConfig({
   ],
 
   base: "/treeman-service/",
+
+  build: {
+    assetsInlineLimit: 4096,
+
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ["react", "react-dom", "react-router-dom"],
+        },
+      },
+    },
+
+    chunkSizeWarningLimit: 1000,
+  },
 });
